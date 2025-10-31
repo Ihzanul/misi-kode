@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Misi Pemecah Kode Rahasia</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f4f4f4;
+      color: #0A2239;
+      overflow-x: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0A2239 0%, #1a3a5c 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 50%;
+    }
+
+    .hero-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3.5em;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      letter-spacing: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      font-size: 1.3em;
+      margin: 0 0 40px 0;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: #FFD700;
+      color: #0A2239;
+      padding: 18px 50px;
+      font-size: 1.2em;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary:hover {
+      background: #ffc700;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Concept Section */
+    .concept {
+      background: white;
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      font-size: 2.5em;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 30px 0;
+      color: #0A2239;
+    }
+
+    .concept-text {
+      font-size: 1.2em;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      text-align: center;
+      color: #333;
+    }
+
+    .infographic {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .shift-box {
+      background: linear-gradient(135deg, #0A2239 0%, #1a3a5c 100%);
+      color: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      font-size: 2em;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(10, 34, 57, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .shift-box:hover {
+      transform: scale(1.05);
+    }
+
+    .arrow {
+      font-size: 2.5em;
+      color: #FFD700;
+      font-weight: 700;
+    }
+
+    .algorithm-label {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #0A2239;
+      background: #FFD700;
+      padding: 15px 30px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Activity Section */
+    .activity {
+      background: #f4f4f4;
+      padding: 80px 20px;
+    }
+
+    .activity-instruction {
+      font-size: 1.2em;
+      text-align: center;
+      margin: 0 0 50px 0;
+      color: #333;
+      font-weight: 600;
+    }
+
+    /* Slide Navigation */
+    .slide-navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding: 20px 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .slide-counter {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: #0A2239;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      background: #0A2239;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #1a3a5c;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Slides Container */
+    .slides-container {
+      position: relative;
+      overflow: hidden;
+      /* Kita tidak perlu min-height lagi karena feedback pop-up tidak memakan ruang */
+      min-height: 600px; 
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.5s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .slide.prev {
+      transform: translateX(-100%);
+    }
+
+    .challenge {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      border-left: 6px solid #FFD700;
+    }
+
+    /* Confetti Styles */
+    #confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #FFD700;
+      animation: confetti-fall 3s linear forwards;
+    }
+
+    .confetti-piece:nth-child(2n) {
+      background: #0A2239;
+    }
+
+    .confetti-piece:nth-child(3n) {
+      background: #ff6b6b;
+    }
+
+    .confetti-piece:nth-child(4n) {
+      background: #4ecdc4;
+    }
+
+    .confetti-piece:nth-child(5n) {
+      background: #45b7d1;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .challenge-header {
+      background: #0A2239;
+      color: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-size: 1.2em;
+      font-weight: 600;
+    }
+
+    .cipher-text {
+      background: #f4f4f4;
+      padding: 25px;
+      border-radius: 10px;
+      margin: 20px 0;
+      font-size: 1.5em;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 3px;
+      color: #0A2239;
+      border: 3px dashed #FFD700;
+    }
+
+    .input-container {
+      margin-top: 20px;
+    }
+
+    .input-label {
+      font-size: 1.1em;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+      color: #0A2239;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 18px 25px;
+      font-size: 1.2em;
+      border: 3px solid #0A2239;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .answer-input:focus {
+      outline: none;
+      border-color: #FFD700;
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+    }
+
+    .btn-check {
+      background: #0A2239;
+      color: white;
+      padding: 15px 40px;
+      font-size: 1.1em;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-check:hover {
+      background: #1a3a5c;
+      transform: translateY(-2px);
+    }
+
+    /* FEEDBACK LAMA SUDAH DIHAPUS, DIGANTI GAYA MODAL */
+    
+    .hint-box {
+      background: #fff9e6;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border-left: 4px solid #FFD700;
+    }
+
+    .hint-title {
+      font-weight: 700;
+      color: #0A2239;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    .alphabet-wheel {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .letter-box {
+      width: 35px;
+      height: 35px;
+      background: #0A2239;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    /* Conclusion Section */
+    .conclusion {
+      background: linear-gradient(135deg, #0A2239 0%, #1a3a5c 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .trophy-icon {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 30px;
+    }
+
+    .conclusion h2 {
+      font-size: 3em;
+      font-weight: 700;
+      margin: 0 0 30px 0;
+    }
+
+    .conclusion p {
+      font-size: 1.3em;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* --- 🌟 GAYA MODAL BARU 🌟 --- */
+    /* Latar belakang overlay */
+    .modal {
+      display: none; /* Tersembunyi secara default */
+      position: fixed; 
+      z-index: 1000; /* Tampil di atas segalanya */
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto; 
+      background-color: rgb(0,0,0); 
+      background-color: rgba(0,0,0,0.4); 
+      padding-top: 60px;
+    }
+
+    /* Kotak konten modal */
+    .modal-content {
+      position: relative;
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 30px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 500px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      animation: animatetop 0.4s;
+    }
+    
+    /* Animasi slide-down */
+    @keyframes animatetop {
+      from {top: -300px; opacity: 0}
+      to {top: 0; opacity: 1}
+    }
+
+    /* Tombol Close (x) */
+    .close-btn {
+      color: #aaa;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .close-btn:hover,
+    .close-btn:focus {
+      color: #0A2239;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    
+    /* Gaya untuk teks di dalam modal */
+    #modal-text {
+      font-size: 1.2em;
+      text-align: center;
+    }
+    
+    /* Gaya spesifik untuk pop-up BENAR */
+    .modal-content.correct {
+      background-color: #d4edda;
+      border-left: 6px solid #155724;
+    }
+    #modal-text.correct {
+      color: #155724;
+      font-weight: 600;
+    }
+    
+    /* Gaya spesifik untuk pop-up SALAH */
+    .modal-content.incorrect {
+      background-color: #f8d7da;
+      border-left: 6px solid #721c24;
+    }
+    #modal-text.incorrect {
+      color: #721c24;
+      font-weight: 600;
+    }
+    /* --- 🌟 AKHIR GAYA MODAL 🌟 --- */
+
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2em;
+      }
+
+      .hero p {
+        font-size: 1.1em;
+      }
+
+      .section-title {
+        font-size: 2em;
+      }
+
+      .infographic {
+        gap: 15px;
+      }
+
+      .shift-box {
+        font-size: 1.5em;
+        padding: 20px 30px;
+      }
+
+      .challenge {
+        padding: 25px;
+      }
+
+      .conclusion h2 {
+        font-size: 2em;
+      }
+      
+      .modal-content {
+        width: 90%;
+        margin: 20% auto;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><section class="hero">
+   <div class="container">
+    <div class="hero-icon">
+     <svg viewbox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="45" cy="45" r="35" stroke="#FFD700" stroke-width="6" fill="none" /> <line x1="70" y1="70" x2="105" y2="105" stroke="#FFD700" stroke-width="8" stroke-linecap="round" /> <rect x="30" y="35" width="30" height="20" fill="#FFD700" rx="3" /> <line x1="35" y1="40" x2="55" y2="40" stroke="#0A2239" stroke-width="2" /> <line x1="35" y1="45" x2="55" y2="45" stroke="#0A2239" stroke-width="2" /> <line x1="35" y1="50" x2="45" y2="50" stroke="#0A2239" stroke-width="2" />
+     </svg>
+    </div>
+    <h1 id="hero-title">MISI: PECAHKAN KODE!</h1>
+    <p id="hero-subtitle">Belajar Berpikir Komputasional dengan Menerapkan Algoritma Sandi Rahasia.</p><button class="btn-primary" id="hero-button" onclick="scrollToActivity()">MULAI MISI</button>
+   </div>
+  </section><section class="concept">
+   <div class="container">
+    <h2 class="section-title" id="concept-title">APA ITU ALGORITMA SANDI?</h2>
+    <p class="concept-text" id="concept-text">Dalam misi ini, 'Algoritma' adalah aturan main atau instruksi langkah-demi-langkah untuk mengubah teks biasa menjadi sandi. 'Pengenalan Pola' adalah kemampuanmu melihat aturan yang sama digunakan berulang kali.</p>
+    <div class="infographic">
+     <div class="shift-box">
+      A → D
+     </div><span class="arrow">→</span>
+     <div class="shift-box">
+      B → E
+     </div><span class="arrow">→</span>
+     <div class="shift-box">
+      C → F
+     </div>
+    </div>
+    <div class="algorithm-label">
+     Algoritma: Geser 3 Huruf ke Kanan
+    </div>
+   </div>
+  </section><section class="activity" id="activity-section">
+   <div class="container">
+    <h2 class="section-title" id="activity-title">DEKRIPSI PESAN RAHASIA</h2>
+    <p class="activity-instruction" id="activity-instruction">Terapkan 'algoritma' yang diberikan untuk memecahkan pesan di bawah ini!</p><div class="slide-navigation">
+     <div class="slide-counter"><span id="current-slide">1</span> / <span id="total-slides">5</span>
+     </div>
+     <div class="nav-buttons"><button class="nav-btn" id="prev-btn" onclick="previousSlide()" disabled>← Sebelumnya</button> <button class="nav-btn" id="next-btn" onclick="nextSlide()">Selanjutnya →</button>
+     </div>
+    </div><div class="slides-container"><div class="slide active" data-slide="1">
+      <div class="challenge">
+       <div class="challenge-header">
+        🔐 Tantangan 1: Geser 3 Huruf ke KIRI (Contoh: D → A)
+       </div>
+       <div class="cipher-text">
+        PESAN SANDI: KDOOR
+       </div>
+       <div class="input-container"><label for="answer1" class="input-label">Ketik Jawabanmu:</label> <input type="text" id="answer1" class="answer-input" placeholder="Ketik jawabanmu di sini..."> <button class="btn-check" onclick="checkAnswer(1)">CEK JAWABAN</button>
+       </div>
+       <div class="hint-box">
+        <div class="hint-title">
+         💡 Petunjuk: Roda Alfabet
+        </div>
+        <div class="alphabet-wheel">
+         <div class="letter-box">
+          A
+         </div>
+         <div class="letter-box">
+          B
+         </div>
+         <div class="letter-box">
+          C
+         </div>
+         <div class="letter-box">
+          D
+         </div>
+         <div class="letter-box">
+          E
+         </div>
+         <div class="letter-box">
+          F
+         </div>
+         <div class="letter-box">
+          G
+         </div>
+         <div class="letter-box">
+          H
+         </div>
+         <div class="letter-box">
+          I
+         </div>
+         <div class="letter-box">
+          J
+         </div>
+         <div class="letter-box">
+          K
+         </div>
+         <div class="letter-box">
+          L
+         </div>
+         <div class="letter-box">
+          M
+         </div>
+         <div class="letter-box">
+          N
+         </div>
+         <div class="letter-box">
+          O
+         </div>
+         <div class="letter-box">
+          P
+         </div>
+         <div class="letter-box">
+          Q
+         </div>
+         <div class="letter-box">
+          R
+         </div>
+         <div class="letter-box">
+          S
+         </div>
+         <div class="letter-box">
+          T
+         </div>
+         <div class="letter-box">
+          U
+         </div>
+         <div class="letter-box">
+          V
+         </div>
+         <div class="letter-box">
+          W
+         </div>
+         <div class="letter-box">
+          X
+         </div>
+         <div class="letter-box">
+          Y
+         </div>
+         <div class="letter-box">
+          Z
+         </div>
+        </div>
+       </div>
+       </div>
+     </div><div class="slide" data-slide="2">
+      <div class="challenge">
+       <div class="challenge-header">
+        🔐 Tantangan 2: Geser 5 Huruf ke KANAN (Contoh: A → F)
+       </div>
+       <div class="cipher-text">
+        PESAN SANDI: WVDF
+       </div>
+       <div class="input-container"><label for="answer2" class="input-label">Ketik Jawabanmu:</label> <input type="text" id="answer2" class="answer-input" placeholder="Ketik jawabanmu di sini..."> <button class="btn-check" onclick="checkAnswer(2)">CEK JAWABAN</button>
+       </div>
+       <div class="hint-box">
+        <div class="hint-title">
+         💡 Petunjuk: Roda Alfabet
+        </div>
+        <div class="alphabet-wheel">
+         <div class="letter-box">
+          A
+         </div>
+         <div class="letter-box">
+          B
+         </div>
+         <div class="letter-box">
+          C
+         </div>
+         <div class="letter-box">
+          D
+         </div>
+         <div class="letter-box">
+          E
+         </div>
+         <div class="letter-box">
+          F
+         </div>
+         <div class="letter-box">
+          G
+         </div>
+         <div class="letter-box">
+          H
+         </div>
+         <div class="letter-box">
+          I
+         </div>
+         <div class="letter-box">
+          J
+         </div>
+         <div class="letter-box">
+          K
+         </div>
+         <div class="letter-box">
+          L
+         </div>
+         <div class="letter-box">
+          M
+         </div>
+         <div class="letter-box">
+          N
+         </div>
+         <div class="letter-box">
+          O
+         </div>
+         <div class="letter-box">
+          P
+         </div>
+         <div class="letter-box">
+          Q
+         </div>
+         <div class="letter-box">
+          R
+         </div>
+         <div class="letter-box">
+          S
+         </div>
+         <div class="letter-box">
+          T
+         </div>
+         <div class="letter-box">
+          U
+         </div>
+         <div class="letter-box">
+          V
+         </div>
+         <div class="letter-box">
+          W
+         </div>
+         <div class="letter-box">
+          X
+         </div>
+         <div class="letter-box">
+          Y
+         </div>
+         <div class="letter-box">
+          Z
+         </div>
+        </div>
+       </div>
+       </div>
+     </div><div class="slide" data-slide="3">
+      <div class="challenge">
+       <div class="challenge-header">
+        🔐 Tantangan 3: Geser 2 Huruf ke KIRI (Contoh: C → A)
+       </div>
+       <div class="cipher-text">
+        PESAN SANDI: UGTCPI
+       </div>
+       <div class="input-container"><label for="answer3" class="input-label">Ketik Jawabanmu:</label> <input type="text" id="answer3" class="answer-input" placeholder="Ketik jawabanmu di sini..."> <button class="btn-check" onclick="checkAnswer(3)">CEK JAWABAN</button>
+       </div>
+       <div class="hint-box">
+        <div class="hint-title">
+         💡 Petunjuk: Roda Alfabet
+        </div>
+        <div class="alphabet-wheel">
+         <div class="letter-box">
+          A
+         </div>
+         <div class="letter-box">
+          B
+         </div>
+         <div class="letter-box">
+          C
+         </div>
+         <div class="letter-box">
+          D
+         </div>
+         <div class="letter-box">
+          E
+         </div>
+         <div class="letter-box">
+          F
+         </div>
+         <div class="letter-box">
+          G
+         </div>
+         <div class="letter-box">
+          H
+         </div>
+         <div class="letter-box">
+          I
+         </div>
+         <div class="letter-box">
+          J
+         </div>
+         <div class="letter-box">
+          K
+         </div>
+         <div class="letter-box">
+          L
+         </div>
+         <div class="letter-box">
+          M
+         </div>
+         <div class="letter-box">
+          N
+         </div>
+         <div class="letter-box">
+          O
+         </div>
+         <div class="letter-box">
+          P
+         </div>
+         <div class="letter-box">
+          Q
+         </div>
+         <div class="letter-box">
+          R
+         </div>
+         <div class="letter-box">
+          S
+         </div>
+         <div class="letter-box">
+          T
+         </div>
+         <div class="letter-box">
+          U
+         </div>
+         <div class="letter-box">
+          V
+         </div>
+         <div class="letter-box">
+          W
+         </div>
+         <div class="letter-box">
+          X
+         </div>
+         <div class="letter-box">
+          Y
+         </div>
+         <div class="letter-box">
+          Z
+         </div>
+        </div>
+       </div>
+       </div>
+     </div><div class="slide" data-slide="4">
+      <div class="challenge">
+       <div class="challenge-header">
+        🔐 Tantangan 4: Geser 4 Huruf ke KANAN (Contoh: A → E)
+       </div>
+       <div class="cipher-text">
+        PESAN SANDI: LAGW
+       </div>
+       <div class="input-container"><label for="answer4" class="input-label">Ketik Jawabanmu:</label> <input type="text" id="answer4" class="answer-input" placeholder="Ketik jawabanmu di sini..."> <button class="btn-check" onclick="checkAnswer(4)">CEK JAWABAN</button>
+       </div>
+       <div class="hint-box">
+        <div class="hint-title">
+         💡 Petunjuk: Roda Alfabet
+        </div>
+        <div class="alphabet-wheel">
+         <div class="letter-box">
+          A
+         </div>
+         <div class="letter-box">
+          B
+         </div>
+         <div class="letter-box">
+          C
+         </div>
+         <div class="letter-box">
+          D
+         </div>
+         <div class="letter-box">
+          E
+         </div>
+         <div class="letter-box">
+          F
+         </div>
+         <div class="letter-box">
+          G
+         </div>
+         <div class="letter-box">
+          H
+         </div>
+         <div class="letter-box">
+          I
+         </div>
+         <div class="letter-box">
+          J
+         </div>
+         <div class="letter-box">
+          K
+         </div>
+         <div class="letter-box">
+          L
+         </div>
+         <div class="letter-box">
+          M
+         </div>
+         <div class="letter-box">
+          N
+         </div>
+         <div class="letter-box">
+          O
+         </div>
+         <div class="letter-box">
+          P
+         </div>
+         <div class="letter-box">
+          Q
+         </div>
+         <div class="letter-box">
+          R
+         </div>
+         <div class="letter-box">
+          S
+         </div>
+         <div class="letter-box">
+          T
+         </div>
+         <div class="letter-box">
+          U
+         </div>
+         <div class="letter-box">
+          V
+         </div>
+         <div class="letter-box">
+          W
+         </div>
+         <div class="letter-box">
+          X
+         </div>
+         <div class="letter-box">
+          Y
+         </div>
+         <div class="letter-box">
+          Z
+         </div>
+        </div>
+       </div>
+       </div>
+     </div><div class="slide" data-slide="5">
+      <div class="challenge">
+       <div class="challenge-header">
+        🔐 Tantangan 5: Geser 1 Huruf ke KIRI (Contoh: B → A)
+       </div>
+       <div class="cipher-text">
+        PESAN SANDI: TFMBNBU
+       </div>
+       <div class="input-container"><label for="answer5" class="input-label">Ketik Jawabanmu:</label> <input type="text" id="answer5" class="answer-input" placeholder="Ketik jawabanmu di sini..."> <button class="btn-check" onclick="checkAnswer(5)">CEK JAWABAN</button>
+       </div>
+       <div class="hint-box">
+        <div class="hint-title">
+         💡 Petunjuk: Roda Alfabet
+        </div>
+        <div class="alphabet-wheel">
+         <div class="letter-box">
+          A
+         </div>
+         <div class="letter-box">
+          B
+         </div>
+         <div class="letter-box">
+          C
+         </div>
+         <div class="letter-box">
+          D
+         </div>
+         <div class="letter-box">
+          E
+         </div>
+         <div class="letter-box">
+          F
+         </div>
+         <div class="letter-box">
+          G
+         </div>
+         <div class="letter-box">
+          H
+         </div>
+         <div class="letter-box">
+          I
+         </div>
+         <div class="letter-box">
+          J
+         </div>
+         <div class="letter-box">
+          K
+         </div>
+         <div class="letter-box">
+          L
+         </div>
+         <div class="letter-box">
+          M
+         </div>
+         <div class="letter-box">
+          N
+         </div>
+         <div class="letter-box">
+          O
+         </div>
+         <div class="letter-box">
+          P
+         </div>
+         <div class="letter-box">
+          Q
+         </div>
+         <div class="letter-box">
+          R
+         </div>
+         <div class="letter-box">
+          S
+         </div>
+         <div class="letter-box">
+          T
+         </div>
+         <div class="letter-box">
+          U
+         </div>
+         <div class="letter-box">
+          V
+         </div>
+         <div class="letter-box">
+          W
+         </div>
+         <div class="letter-box">
+          X
+         </div>
+         <div class="letter-box">
+          Y
+         </div>
+         <div class="letter-box">
+          Z
+         </div>
+        </div>
+       </div>
+       </div>
+     </div>
+    </div>
+   </div><div id="confetti-container"></div>
+  </section><section class="conclusion">
+   <div class="container">
+    <div class="trophy-icon">
+     <svg viewbox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M75 20 L85 50 L115 50 L92 67 L100 97 L75 80 L50 97 L58 67 L35 50 L65 50 Z" fill="#FFD700" stroke="#FFD700" stroke-width="3" /> <circle cx="75" cy="75" r="45" stroke="#FFD700" stroke-width="4" fill="none" /> <rect x="65" y="110" width="20" height="30" fill="#FFD700" /> <rect x="50" y="135" width="50" height="10" fill="#FFD700" rx="2" />
+     </svg>
+    </div>
+    <h2 id="conclusion-title">MISI SELESAI, AGEN!</h2>
+    <p id="conclusion-text">Selamat! Kamu baru saja menggunakan Algoritma (aturan pergeseran) dan Pengenalan Pola (menerapkan aturan yang sama pada setiap huruf) untuk memecahkan masalah. Itulah dasar dari Berpikir Komputasional!</p>
+   </div>
+  </section>
+  
+  <div id="feedbackModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+  
+  <script>
+    const defaultConfig = {
+      hero_title: "MISI: PECAHKAN KODE!",
+      hero_subtitle: "Belajar Berpikir Komputasional dengan Menerapkan Algoritma Sandi Rahasia.",
+      hero_button: "MULAI MISI",
+      concept_title: "APA ITU ALGORITMA SANDI?",
+      concept_text: "Dalam misi ini, 'Algoritma' adalah aturan main atau instruksi langkah-demi-langkah untuk mengubah teks biasa menjadi sandi. 'Pengenalan Pola' adalah kemampuanmu melihat aturan yang sama digunakan berulang kali.",
+      activity_title: "DEKRIPSI PESAN RAHASIA",
+      activity_instruction: "Terapkan 'algoritma' yang diberikan untuk memecahkan pesan di bawah ini!",
+      conclusion_title: "MISI SELESAI, AGEN!",
+      conclusion_text: "Selamat! Kamu baru saja menggunakan Algoritma (aturan pergeseran) dan Pengenalan Pola (menerapkan aturan yang sama pada setiap huruf) untuk memecahkan masalah. Itulah dasar dari Berpikir Komputasional!",
+      background_color: "#f4f4f4",
+      primary_color: "#0A2239",
+      accent_color: "#FFD700",
+      text_color: "#333333",
+      font_family: "Poppins",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const heroButton = document.getElementById('hero-button');
+      const conceptTitle = document.getElementById('concept-title');
+      const conceptText = document.getElementById('concept-text');
+      const activityTitle = document.getElementById('activity-title');
+      const activityInstruction = document.getElementById('activity-instruction');
+      const conclusionTitle = document.getElementById('conclusion-title');
+      const conclusionText = document.getElementById('conclusion-text');
+
+      if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      if (heroButton) heroButton.textContent = config.hero_button || defaultConfig.hero_button;
+      if (conceptTitle) conceptTitle.textContent = config.concept_title || defaultConfig.concept_title;
+      if (conceptText) conceptText.textContent = config.concept_text || defaultConfig.concept_text;
+      if (activityTitle) activityTitle.textContent = config.activity_title || defaultConfig.activity_title;
+      if (activityInstruction) activityInstruction.textContent = config.activity_instruction || defaultConfig.activity_instruction;
+      if (conclusionTitle) conclusionTitle.textContent = config.conclusion_title || defaultConfig.conclusion_title;
+      if (conclusionText) conclusionText.textContent = config.conclusion_text || defaultConfig.conclusion_text;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.background = backgroundColor;
+      document.body.style.color = textColor;
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+      document.body.style.fontSize = `${fontSize}px`;
+
+      const activitySection = document.querySelector('.activity');
+      if (activitySection) {
+        activitySection.style.background = backgroundColor;
+      }
+
+      const heroSection = document.querySelector('.hero');
+      const conclusionSection = document.querySelector('.conclusion');
+      if (heroSection) {
+        heroSection.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${adjustColor(primaryColor, 20)} 100%)`;
+      }
+      if (conclusionSection) {
+        conclusionSection.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${adjustColor(primaryColor, 20)} 100%)`;
+      }
+
+      const btnPrimary = document.querySelector('.btn-primary');
+      if (btnPrimary) {
+        btnPrimary.style.background = accentColor;
+        btnPrimary.style.color = primaryColor;
+      }
+
+      const shiftBoxes = document.querySelectorAll('.shift-box');
+      shiftBoxes.forEach(box => {
+        box.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${adjustColor(primaryColor, 20)} 100%)`;
+      });
+
+      const algorithmLabel = document.querySelector('.algorithm-label');
+      if (algorithmLabel) {
+        algorithmLabel.style.background = accentColor;
+        algorithmLabel.style.color = primaryColor;
+      }
+
+      const challengeHeaders = document.querySelectorAll('.challenge-header');
+      challengeHeaders.forEach(header => {
+        header.style.background = primaryColor;
+      });
+
+      const btnChecks = document.querySelectorAll('.btn-check');
+      btnChecks.forEach(btn => {
+        btn.style.background = primaryColor;
+      });
+
+      const letterBoxes = document.querySelectorAll('.letter-box');
+      letterBoxes.forEach(box => {
+        box.style.background = primaryColor;
+      });
+
+      const arrows = document.querySelectorAll('.arrow');
+      arrows.forEach(arrow => {
+        arrow.style.color = accentColor;
+      });
+
+      const sectionTitles = document.querySelectorAll('.section-title');
+      sectionTitles.forEach(title => {
+        title.style.color = primaryColor;
+        title.style.fontSize = `${fontSize * 2.5}px`;
+      });
+
+      const conceptTextEl = document.querySelector('.concept-text');
+      if (conceptTextEl) {
+        conceptTextEl.style.fontSize = `${fontSize * 1.2}px`;
+        conceptTextEl.style.color = textColor;
+      }
+
+      if (heroTitle) heroTitle.style.fontSize = `${fontSize * 3.5}px`;
+      if (heroSubtitle) heroSubtitle.style.fontSize = `${fontSize * 1.3}px`;
+      if (btnPrimary) btnPrimary.style.fontSize = `${fontSize * 1.2}px`;
+      if (activityInstruction) {
+        activityInstruction.style.fontSize = `${fontSize * 1.2}px`;
+        activityInstruction.style.color = textColor;
+      }
+      if (conclusionTitle) conclusionTitle.style.fontSize = `${fontSize * 3}px`;
+      if (conclusionText) conclusionText.style.fontSize = `${fontSize * 1.3}px`;
+    }
+
+    function adjustColor(color, amount) {
+      const num = parseInt(color.replace("#", ""), 16);
+      const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+      const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amount));
+      const b = Math.min(255, Math.max(0, (num & 0x0000FF) + amount));
+      return "#" + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+    }
+
+    function scrollToActivity() {
+      const activitySection = document.getElementById('activity-section');
+      if (activitySection) {
+        activitySection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function caesarDecrypt(text, shift) {
+      return text.split('').map(char => {
+        if (char.match(/[A-Z]/)) {
+          const code = char.charCodeAt(0);
+          return String.fromCharCode(((code - 65 + shift + 26) % 26) + 65);
+        }
+        return char;
+      }).join('');
+    }
+
+    let currentSlide = 1;
+    const totalSlides = 5;
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        showSlide(currentSlide + 1);
+      }
+    }
+
+    function previousSlide() {
+      if (currentSlide > 1) {
+        showSlide(currentSlide - 1);
+      }
+    }
+
+    function showSlide(slideNumber) {
+      const currentSlideEl = document.querySelector('.slide.active');
+      const nextSlideEl = document.querySelector(`[data-slide="${slideNumber}"]`);
+      
+      if (currentSlideEl) {
+        currentSlideEl.classList.remove('active');
+        currentSlideEl.classList.add('prev');
+      }
+      
+      if (nextSlideEl) {
+        nextSlideEl.classList.remove('prev');
+        nextSlideEl.classList.add('active');
+      }
+
+      currentSlide = slideNumber;
+      document.getElementById('current-slide').textContent = currentSlide;
+
+      // Update navigation buttons
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.disabled = currentSlide === totalSlides;
+
+      // Clean up prev class after animation
+      setTimeout(() => {
+        document.querySelectorAll('.slide.prev').forEach(slide => {
+          slide.classList.remove('prev');
+        });
+      }, 500);
+    }
+
+    function createConfetti() {
+      const confettiContainer = document.getElementById('confetti-container');
+      const colors = ['#FFD700', '#0A2239', '#ff6b6b', '#4ecdc4', '#45b7d1'];
+      
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 3 + 's';
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        
+        confettiContainer.appendChild(confetti);
+        
+        // Remove confetti after animation
+        setTimeout(() => {
+          if (confetti.parentNode) {
+            confetti.parentNode.removeChild(confetti);
+          }
+        }, 5000);
+      }
+    }
+    
+    // --- 🌟 LOGIKA JAVASCRIPT MODAL BARU 🌟 ---
+    
+    // Ambil elemen-elemen modal
+    const modal = document.getElementById("feedbackModal");
+    const modalContent = document.querySelector(".modal-content");
+    const modalText = document.getElementById("modal-text");
+    const closeBtn = document.querySelector(".close-btn");
+
+    // Saat pengguna klik (x), tutup modal
+    closeBtn.onclick = function() {
+      modal.style.display = "none";
+    }
+
+    // Saat pengguna klik di luar modal, tutup modal
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    function checkAnswer(challengeNumber) {
+      const input = document.getElementById(`answer${challengeNumber}`);
+      // const feedback = document.getElementById(`feedback${challengeNumber}`); // TIDAK DIPERLUKAN LAGI
+      const userAnswer = input.value.toUpperCase().trim();
+
+      let correctAnswer = '';
+      if (challengeNumber === 1) {
+        correctAnswer = 'HALLO';
+      } else if (challengeNumber === 2) {
+        correctAnswer = 'BAIK';
+      } else if (challengeNumber === 3) {
+        correctAnswer = 'SERANG';
+      } else if (challengeNumber === 4) {
+        correctAnswer = 'PEKA';
+      } else if (challengeNumber === 5) {
+        correctAnswer = 'SELAMAT';
+      }
+      
+      // feedback.style.display = 'block'; // LOGIKA LAMA
+      
+      if (userAnswer === correctAnswer) {
+        // feedback.className = 'feedback correct'; // LOGIKA LAMA
+        // feedback.textContent = `✅ Benar! ...`; // LOGIKA LAMA
+        
+        // LOGIKA MODAL BARU
+        modalText.innerHTML = `✅ Benar! Jawabannya adalah "<strong>${correctAnswer}</strong>". Kamu berhasil memecahkan kode!`;
+        modalText.className = 'correct';
+        modalContent.className = 'modal-content correct';
+        
+        // Trigger confetti animation
+        createConfetti();
+        
+        // Auto advance to next slide after 2 seconds (except on last slide)
+        if (challengeNumber < totalSlides) {
+          setTimeout(() => {
+            modal.style.display = "none"; // Sembunyikan modal sebelum pindah slide
+            nextSlide();
+          }, 2000);
+        } else {
+            // Jika ini slide terakhir, jangan auto-close, biarkan user menutup manual
+        }
+      } else {
+        // feedback.className = 'feedback incorrect'; // LOGIKA LAMA
+        // feedback.textContent = `❌ Belum tepat...`; // LOGIKA LAMA
+        
+        // LOGIKA MODAL BARU
+        modalText.innerHTML = `❌ Belum tepat. Coba lagi! Ingat untuk menggeser setiap huruf sesuai algoritma yang diberikan.`;
+        modalText.className = 'incorrect';
+        modalContent.className = 'modal-content incorrect';
+      }
+      
+      // Tampilkan modal
+      modal.style.display = "block";
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+          ["hero_button", config.hero_button || defaultConfig.hero_button],
+          ["concept_title", config.concept_title || defaultConfig.concept_title],
+          ["concept_text", config.concept_text || defaultConfig.concept_text],
+          ["activity_title", config.activity_title || defaultConfig.activity_title],
+          ["activity_instruction", config.activity_instruction || defaultConfig.activity_instruction],
+          ["conclusion_title", config.conclusion_title || defaultConfig.conclusion_title],
+          ["conclusion_text", config.conclusion_text || defaultConfig.conclusion_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9971d222d6120a12',t:'MTc2MTg5OTc0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
